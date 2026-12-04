@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de estática</title></head>
+<body style="font-family:sans-serif;max-width:400px;margin:20px auto;padding:10px">
+<h2>Calculadora de estática</h2>
+<p>Viga simplemente apoyada con una carga puntual.</p>
+<input id="L" type="number" placeholder="Largo de la viga (m)"><br><br>
+<input id="F" type="number" placeholder="Carga (N)"><br><br>
+<input id="x" type="number" placeholder="Distancia de la carga al apoyo A (m)"><br><br>
+<button onclick="calc()">Calcular reacciones</button>
+<p id="r"></p>
+<script>
+function calc(){
+ var L=parseFloat(document.getElementById("L").value);
+ var F=parseFloat(document.getElementById("F").value);
+ var x=parseFloat(document.getElementById("x").value);
+ if(isNaN(L)||isNaN(F)||isNaN(x)||x<0||x>L||L<=0){
+  document.getElementById("r").innerText="Revisa los datos.";
+  return;
+ }
+ var By=(F*x/L).toFixed(2);
+ var Ay=(F-F*x/L).toFixed(2);
+ document.getElementById("r").innerText=
+  "Reacción en A: "+Ay+" N\nReacción en B: "+By+" N";
+}
+</script></body></html>
